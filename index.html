@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON STRATÈGE — Brand Identity System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --cream:    #F3ECE0;
+    --blue:     #A2C0DD;
+    --slate:    #525050;
+    --cab:      #490B1A;
+    --cab-dark: #2E0710;
+    --cream-dk: #E8DDD0;
+    --white:    #FDFAF6;
+    --ink:      #1A1614;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--cab);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+    border-bottom: 1px solid rgba(163,192,221,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.25em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 24px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* ── GLOBAL SECTION PADDING ── */
+  .pad { padding: 80px 48px; }
+  .pad-inner { max-width: 1400px; margin: 0 auto; }
+
+  /* ── LABELS ── */
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--slate);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .display-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.05;
+    color: var(--cab);
+    margin-bottom: 28px;
+  }
+  .display-heading em { font-style: italic; color: var(--slate); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--cab);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(162,192,221,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(243,236,224,0.04) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 16vw, 140px);
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    position: relative; z-index: 1;
+  }
+  .hero-title em { font-style: italic; color: var(--blue); }
+  .hero-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(243,236,224,0.5);
+    margin-top: 36px;
+    position: relative; z-index: 1;
+    max-width: 280px;
+    line-height: 2;
+  }
+  .hero-rule {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--blue), transparent);
+    margin: 36px auto 0;
+    position: relative; z-index: 1;
+  }
+
+  /* ── STRATEGY ── */
+  .strategy-block {
+    background: var(--cab);
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .strategy-block::after {
+    content: 'MS';
+    position: absolute; right: -20px; bottom: -40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 220px;
+    color: rgba(162,192,221,0.05);
+    line-height: 1; pointer-events: none;
+  }
+  .strategy-block .pad-inner { padding-bottom: 48px; }
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(162,192,221,0.15);
+    border: 1px solid rgba(162,192,221,0.15);
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .strategy-cell {
+    background: var(--cab);
+    padding: 40px 32px;
+    transition: background 0.4s;
+  }
+  .strategy-cell:hover { background: var(--cab-dark); }
+  .strategy-cell-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300; font-size: 9px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px; display: block;
+  }
+  .strategy-cell h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400; font-size: 22px;
+    color: var(--cream); margin-bottom: 12px; line-height: 1.2;
+  }
+  .strategy-cell p {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200; font-size: 12px;
+    color: rgba(243,236,224,0.65); line-height: 1.85;
+  }
+
+  /* ── NAMES ── */
+  .names-section { background: var(--cream); }
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 48px;
+  }
+  .name-card {
+    background: var(--white);
+    padding: 40px 32px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .name-card:hover { border-bottom-color: var(--cab); transform: translateY(-3px); }
+  .name-card .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 30px;
+    color: var(--cab); margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .name-card .name-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300; font-size: 8px;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px; display: block;
+  }
+  .name-card p { font-size: 12px; color: var(--slate); line-height: 1.8; }
+
+  /* ── VALUES ── */
+  .values-section { background: var(--cream); }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(82,80,80,0.1);
+    margin-top: 48px;
+    border: 1px solid rgba(82,80,80,0.1);
+  }
+  .value-item {
+    background: var(--cream);
+    padding: 44px 32px;
+    transition: background 0.35s; cursor: default;
+  }
+  .value-item:hover { background: var(--white); }
+  .value-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 13px;
+    color: var(--blue); letter-spacing: 0.1em;
+    margin-bottom: 20px; display: block;
+  }
+  .value-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400; font-size: 24px;
+    color: var(--cab); margin-bottom: 12px; line-height: 1.1;
+  }
+  .value-desc { font-size: 12px; color: var(--slate); line-height: 1.85; }
+
+  /* ── COLOR ── */
+  .color-section { background: var(--white); }
+  .color-stack {
+    display: flex; gap: 0;
+    height: 420px; margin-top: 48px; overflow: hidden;
+  }
+  .color-swatch {
+    flex: 1; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 24px;
+    position: relative;
+    transition: flex 0.5s cubic-bezier(0.4,0,0.2,1);
+    cursor: pointer; overflow: hidden;
+  }
+  .color-swatch:hover { flex: 2.5; }
+  .color-swatch::after {
+    content: attr(data-pct);
+    position: absolute; top: 24px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; opacity: 0.15; line-height: 1;
+  }
+  .swatch-cab   { background: var(--cab); }
+  .swatch-cream { background: var(--cream); border: 1px solid rgba(0,0,0,0.06); }
+  .swatch-blue  { background: var(--blue); }
+  .swatch-slate { background: var(--slate); }
+  .swatch-ink   { background: var(--ink); }
+  .swatch-name  { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 18px; margin-bottom: 4px; }
+  .swatch-hex   { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 0.2em; opacity: 0.7; }
+  .swatch-role  { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.5; margin-bottom: 10px; }
+  .light-text { color: var(--cream); }
+  .dark-text  { color: var(--ink); }
+
+  /* ── TYPOGRAPHY ── */
+  .type-section { background: var(--ink); padding: 80px 48px; }
+  .type-specimen {
+    border-top: 1px solid rgba(243,236,224,0.1);
+    padding: 52px 0;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 48px; align-items: start;
+  }
+  .type-meta .label {
+    font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 10px; display: block;
+  }
+  .type-meta .typeface { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 12px; color: rgba(243,236,224,0.5); margin-bottom: 6px; }
+  .type-meta .use      { font-size: 11px; color: rgba(243,236,224,0.3); }
+  .type-display-specimen {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: clamp(52px, 8vw, 80px);
+    line-height: 0.9; color: var(--cream); letter-spacing: -0.01em;
+  }
+  .type-display-specimen em { font-style: italic; color: var(--blue); }
+  .type-body-specimen {
+    font-family: 'Jost', sans-serif; font-weight: 200;
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 1.7; color: rgba(243,236,224,0.8); letter-spacing: 0.02em;
+  }
+  .type-caption-specimen {
+    font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--blue); line-height: 2;
+  }
+  .type-serif-specimen {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400; font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.2; color: var(--cream); font-style: italic;
+  }
+
+  /* ── LOGO ── */
+  .logo-section { background: var(--cream-dk); }
+  .logo-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 48px;
+  }
+  .logo-cell {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 40px; background: var(--white);
+    transition: background 0.3s; cursor: default;
+  }
+  .logo-cell:hover { background: var(--cream); }
+  .logo-cell.dark { background: var(--cab); }
+  .logo-cell.dark:hover { background: var(--cab-dark); }
+  .logo-cell.slate-bg { background: var(--slate); }
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: clamp(22px, 4vw, 42px);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cab); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .logo-wordmark .sub {
+    font-family: 'Jost', sans-serif; font-weight: 200; font-size: 8px;
+    letter-spacing: 0.5em; text-transform: uppercase; color: var(--slate);
+  }
+  .logo-wordmark.light { color: var(--cream); }
+  .logo-wordmark.light .sub { color: var(--blue); }
+  .logo-monogram {
+    width: 100px; height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--cab); position: relative;
+  }
+  .logo-monogram::before {
+    content: ''; position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px solid rgba(73,11,26,0.2);
+  }
+  .logo-monogram span {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 44px;
+    color: var(--cab); letter-spacing: -0.02em; line-height: 1;
+    position: relative; z-index: 1;
+  }
+  .logo-monogram.light { border-color: var(--cream); }
+  .logo-monogram.light::before { border-color: rgba(243,236,224,0.25); }
+  .logo-monogram.light span { color: var(--cream); }
+
+  /* ── SOCIAL ── */
+  .social-section { background: var(--white); }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 48px;
+  }
+  .social-card {
+    aspect-ratio: 1; display: flex; flex-direction: column;
+    padding: 28px; position: relative; overflow: hidden;
+    cursor: default; transition: transform 0.3s;
+  }
+  .social-card:hover { transform: scale(1.02); }
+  .social-card.cab   { background: var(--cab); }
+  .social-card.cream { background: var(--cream); }
+  .social-card.blue  { background: var(--blue); }
+  .social-card.slate { background: var(--slate); }
+  .social-card.ink   { background: var(--ink); }
+  .card-eyebrow { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8px; letter-spacing: 0.45em; text-transform: uppercase; margin-bottom: auto; }
+  .card-headline { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 24px; line-height: 1.15; margin-top: auto; margin-bottom: 12px; }
+  .card-body-text { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 9px; line-height: 1.8; letter-spacing: 0.04em; opacity: 0.7; }
+  .card-rule { width: 28px; height: 1px; margin: 12px 0; }
+  .card-stat { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 52px; line-height: 1; margin-bottom: 6px; }
+  .card-stat-label { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; }
+  .card-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1; opacity: 0.15; margin-bottom: -16px; margin-top: auto; }
+  .card-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+  .card-author { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8px; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; }
+  .cream-text { color: var(--cream); }
+  .cab-text   { color: var(--cab); }
+  .blue-text  { color: var(--blue); }
+  .ink-text   { color: var(--ink); }
+  .slate-text { color: var(--slate); }
+
+  /* ── DIRECTIONS ── */
+  .direction { padding: 80px 48px; position: relative; overflow: hidden; }
+  .dir-a { background: var(--ink); }
+  .dir-b { background: var(--cream); }
+  .dir-c { background: var(--cab); }
+  .dir-letter {
+    position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 320px; line-height: 1;
+    opacity: 0.04; pointer-events: none;
+  }
+  .dir-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start;
+    position: relative; z-index: 1;
+    max-width: 1240px; margin: 0 auto;
+  }
+  .dir-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin-bottom: 20px; }
+  .dir-concept { font-size: 13px; line-height: 1.9; margin-bottom: 28px; max-width: 480px; }
+  .dir-pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .dir-pill { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; padding: 7px 14px; border: 1px solid; }
+  .dir-mockup { display: flex; flex-direction: column; gap: 2px; }
+  .dir-mock-top { padding: 40px; display: flex; flex-direction: column; gap: 14px; min-height: 240px; }
+  .dir-mock-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .dir-mock-cell { padding: 28px; }
+  .dir-mock-label { font-family: 'Jost', sans-serif; font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.5; margin-bottom: 12px; }
+  .dir-mock-h { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; line-height: 1.1; }
+  .dir-mock-body { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 11px; line-height: 1.8; opacity: 0.6; }
+
+  /* ── PHOTOGRAPHY ── */
+  .photo-section { background: var(--slate); padding: 80px 48px; }
+  .photo-keywords { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; margin-bottom: 48px; }
+  .photo-kw { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; color: var(--cream); opacity: 0.8; transition: opacity 0.2s; cursor: default; }
+  .photo-kw:hover { opacity: 1; }
+  .photo-kw::after { content: ' ·'; color: var(--blue); font-size: 16px; }
+  .photo-kw:last-child::after { content: ''; }
+  .photo-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .photo-rule-cell { background: rgba(243,236,224,0.05); padding: 36px 32px; border-top: 1px solid rgba(162,192,221,0.2); }
+  .photo-rule-cell h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 18px; color: var(--cream); margin-bottom: 10px; }
+  .photo-rule-cell p  { font-size: 12px; color: rgba(243,236,224,0.5); line-height: 1.85; }
+
+  /* ── WEBSITE WIREFRAME ── */
+  .website-section { background: var(--white); }
+  .wireframe { border: 1px solid rgba(82,80,80,0.15); margin-top: 48px; overflow: hidden; }
+  .wf-nav { background: var(--cab); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .wf-nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 13px; letter-spacing: 0.25em; color: var(--cream); text-transform: uppercase; }
+  .wf-nav-links { display: flex; gap: 20px; font-family: 'Jost', sans-serif; font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(162,192,221,0.8); }
+  .wf-hero { background: var(--ink); padding: 64px 32px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .wf-eyebrow { font-family: 'Jost', sans-serif; font-size: 8px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--blue); margin-bottom: 20px; }
+  .wf-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(32px, 5vw, 52px); color: var(--cream); line-height: 0.95; margin-bottom: 24px; }
+  .wf-h1 em { font-style: italic; color: var(--blue); }
+  .wf-sub { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 10px; letter-spacing: 0.12em; color: rgba(243,236,224,0.5); margin-bottom: 28px; }
+  .wf-cta { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cream); border: 1px solid rgba(243,236,224,0.3); padding: 12px 28px; transition: background 0.3s, border-color 0.3s; cursor: pointer; background: transparent; }
+  .wf-cta:hover { background: var(--cab); border-color: var(--cab); }
+  .wf-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(82,80,80,0.1); }
+  .wf-service { background: var(--white); padding: 36px 28px; }
+  .wf-service-label { font-family: 'Jost', sans-serif; font-size: 8px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; display: block; }
+  .wf-service h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cab); margin-bottom: 8px; }
+  .wf-service p  { font-size: 11px; color: var(--slate); line-height: 1.8; }
+  .wf-quote-block { background: var(--cream); padding: 48px 40px; text-align: center; }
+  .wf-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(18px, 3vw, 26px); color: var(--cab); max-width: 600px; margin: 0 auto 16px; line-height: 1.4; }
+  .wf-quote-attr { font-family: 'Jost', sans-serif; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--slate); opacity: 0.6; }
+  .wf-footer { background: var(--cab); padding: 40px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .wf-footer-logo { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 18px; letter-spacing: 0.25em; color: var(--cream); text-transform: uppercase; }
+  .wf-footer-copy { font-family: 'Jost', sans-serif; font-size: 9px; letter-spacing: 0.15em; color: rgba(162,192,221,0.5); }
+
+  /* ── CLIENT EXPERIENCE ── */
+  .client-section { background: var(--cream); }
+  .client-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
+  .client-card { padding: 48px 40px; background: var(--white); position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+  .client-card:hover { background: var(--cream-dk); }
+  .client-card::before { content: attr(data-num); position: absolute; right: 24px; top: 20px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 64px; color: var(--cab); opacity: 0.07; line-height: 1; }
+  .client-card h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; color: var(--cab); margin-bottom: 10px; }
+  .client-card p  { font-size: 12px; color: var(--slate); line-height: 1.9; margin-bottom: 20px; }
+  .client-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .client-card ul li { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--slate); padding-left: 18px; position: relative; opacity: 0.8; }
+  .client-card ul li::before { content: '—'; position: absolute; left: 0; color: var(--blue); font-size: 10px; }
+
+  /* ── FINAL ── */
+  .final-section { background: var(--cab); padding: 80px 48px; text-align: center; }
+  .final-section .display-heading { color: var(--cream); font-size: clamp(44px, 7vw, 88px); margin-bottom: 32px; }
+  .final-section .display-heading em { color: var(--blue); }
+  .final-body { max-width: 680px; margin: 0 auto 48px; font-size: 14px; line-height: 2; color: rgba(243,236,224,0.7); }
+  .final-rule { width: 1px; height: 52px; background: linear-gradient(to bottom, var(--blue), transparent); margin: 0 auto 40px; }
+  .brand-promise-large { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: clamp(20px, 2.5vw, 34px); color: var(--cream); max-width: 680px; margin: 0 auto; line-height: 1.5; opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--cab-dark); padding: 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(162,192,221,0.1); gap: 20px; }
+  footer .logo    { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; letter-spacing: 0.25em; color: var(--cream); text-transform: uppercase; }
+  footer .tagline { font-family: 'Jost', sans-serif; font-weight: 200; font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--blue); opacity: 0.7; }
+  footer .copy    { font-family: 'Jost', sans-serif; font-size: 9px; color: rgba(243,236,224,0.25); letter-spacing: 0.12em; }
+
+  /* ── FADE ANIMATION ── */
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ══════════════════════════════════════════
+     MOBILE STYLES  (≤ 768px)
+  ══════════════════════════════════════════ */
+  @media (max-width: 768px) {
+
+    /* NAV */
+    nav { padding: 0 20px; height: 52px; }
+    .nav-logo { font-size: 13px; letter-spacing: 0.15em; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 9px; letter-spacing: 0.12em; }
+
+    /* HERO */
+    .hero { padding: 80px 20px 52px; min-height: 100svh; }
+    .hero-eyebrow { font-size: 8px; letter-spacing: 0.25em; margin-bottom: 24px; }
+    .hero-title { font-size: clamp(58px, 18vw, 90px); }
+    .hero-sub { font-size: 9px; letter-spacing: 0.2em; margin-top: 24px; max-width: 240px; }
+    .hero-rule { height: 48px; margin-top: 24px; }
+
+    /* GLOBAL PAD */
+    .pad { padding: 60px 20px; }
+    .strategy-block { padding: 60px 20px; }
+    .type-section { padding: 60px 20px; }
+    .photo-section { padding: 60px 20px; }
+    .direction { padding: 60px 20px; }
+    .final-section { padding: 60px 20px; }
+    footer { padding: 36px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+    /* LABELS */
+    .display-heading { font-size: clamp(32px, 9vw, 48px); margin-bottom: 20px; }
+
+    /* STRATEGY — 1 column on mobile */
+    .strategy-block .pad-inner { padding-bottom: 0; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .strategy-cell { padding: 32px 24px; }
+    .strategy-cell h3 { font-size: 20px; }
+    .strategy-cell p  { font-size: 12px; }
+
+    /* NAMES — 1 column */
+    .names-section { padding: 60px 20px; }
+    .names-grid { grid-template-columns: 1fr; margin-top: 36px; }
+    .name-card { padding: 32px 24px; }
+    .name-card .name { font-size: 26px; }
+
+    /* VALUES — 2 column */
+    .values-section { padding: 60px 20px; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .value-item { padding: 32px 22px; }
+    .value-name { font-size: 20px; }
+    .value-desc { font-size: 11px; }
+
+    /* COLOR — vertical stack */
+    .color-section { padding: 60px 20px; }
+    .color-stack {
+      flex-direction: column;
+      height: auto;
+    }
+    .color-swatch {
+      flex: none !important;
+      height: 120px;
+      padding: 20px;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .color-swatch:hover { flex: none; }
+    .color-swatch::after { display: none; }
+    .swatch-info { display: flex; flex-direction: column; }
+    .swatch-name { font-size: 16px; margin-bottom: 2px; }
+    .swatch-hex  { font-size: 9px; }
+    .swatch-role { font-size: 8px; margin-bottom: 0; }
+    .swatch-pct  { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; opacity: 0.25; line-height: 1; }
+
+    /* TYPOGRAPHY */
+    .type-specimen {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 36px 0;
+    }
+    .type-meta { padding-top: 0; }
+    .type-display-specimen { font-size: clamp(40px, 12vw, 64px); }
+    .type-serif-specimen { font-size: clamp(22px, 6vw, 32px); }
+    .type-body-specimen { font-size: 14px; }
+    .type-caption-specimen { font-size: 9px; letter-spacing: 0.2em; }
+
+    /* LOGO — 1 column */
+    .logo-section { padding: 60px 20px; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .logo-cell { padding: 48px 32px; }
+    .logo-wordmark { font-size: clamp(20px, 6vw, 30px); letter-spacing: 0.12em; }
+
+    /* SOCIAL — 2 column */
+    .social-section { padding: 60px 20px; }
+    .social-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; }
+    .social-card { padding: 20px; }
+    .card-stat { font-size: 40px; }
+    .card-headline { font-size: 18px; }
+    .card-quote { font-size: 13px; }
+    .card-quote-mark { font-size: 48px; }
+
+    /* DIRECTIONS — stack */
+    .dir-grid { grid-template-columns: 1fr; gap: 36px; }
+    .dir-letter { font-size: 200px; }
+    .dir-title { font-size: clamp(30px, 9vw, 44px); }
+    .dir-concept { font-size: 12px; max-width: 100%; }
+    .dir-mock-top { padding: 28px 24px; min-height: auto; }
+    .dir-mock-bottom { grid-template-columns: 1fr; }
+    .dir-mock-cell { padding: 24px; }
+
+    /* WEBSITE WIREFRAME */
+    .website-section { padding: 60px 20px; }
+    .wf-nav { padding: 14px 20px; }
+    .wf-nav-links { gap: 12px; }
+    .wf-nav-links span { font-size: 7px; }
+    .wf-hero { padding: 48px 20px; min-height: auto; }
+    .wf-services { grid-template-columns: 1fr; }
+    .wf-quote-block { padding: 36px 20px; }
+    .wf-footer { flex-direction: column; gap: 8px; padding: 28px 20px; }
+
+    /* CLIENT */
+    .client-section { padding: 60px 20px; }
+    .client-grid { grid-template-columns: 1fr; }
+    .client-card { padding: 36px 28px; }
+    .client-card h4 { font-size: 20px; }
+
+    /* PHOTO */
+    .photo-keywords { gap: 8px; }
+    .photo-kw { font-size: 16px; }
+    .photo-rules { grid-template-columns: 1fr; }
+    .photo-rule-cell { padding: 28px 20px; }
+
+    /* FINAL */
+    .final-section .display-heading { font-size: clamp(38px, 10vw, 56px); }
+    .brand-promise-large { font-size: clamp(18px, 5vw, 26px); }
+    .final-body { font-size: 13px; }
+  }
+
+  /* ── Very small screens (≤ 380px) ── */
+  @media (max-width: 380px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 54px; }
+    .social-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .logo-wordmark { font-size: 18px; letter-spacing: 0.08em; }
+  }
+
+  /* ── Tablet (769–1024px) ── */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .pad { padding: 80px 40px; }
+    .strategy-block { padding: 80px 40px; }
+    .type-section { padding: 80px 40px; }
+    .photo-section { padding: 80px 40px; }
+    .direction { padding: 80px 40px; }
+    .final-section { padding: 80px 40px; }
+    footer { padding: 40px; }
+    .names-section { padding: 80px 40px; }
+    .values-section { padding: 80px 40px; }
+    .color-section  { padding: 80px 40px; }
+    .logo-section   { padding: 80px 40px; }
+    .social-section { padding: 80px 40px; }
+    .website-section { padding: 80px 40px; }
+    .client-section { padding: 80px 40px; }
+
+    .strategy-grid { grid-template-columns: 1fr 1fr; }
+    .names-grid    { grid-template-columns: 1fr 1fr; }
+    .values-grid   { grid-template-columns: 1fr 1fr; }
+    .photo-rules   { grid-template-columns: 1fr 1fr; }
+    .social-grid   { grid-template-columns: repeat(2, 1fr); }
+    .dir-grid      { grid-template-columns: 1fr; gap: 40px; }
+    .client-grid   { grid-template-columns: 1fr; }
+    .wf-services   { grid-template-columns: 1fr 1fr; }
+    .type-specimen { grid-template-columns: 140px 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Maison Stratège</span>
+  <ul class="nav-links">
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#color">Color</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#directions">Directions</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">Brand Identity System — 2026</span>
+  <h1 class="hero-title">Maison<br><em>Stratège</em></h1>
+  <p class="hero-sub">Luxury Social Strategy · Private Client Focus · $8K–$25K Retainers</p>
+  <div class="hero-rule"></div>
+</div>
+
+<!-- BRAND STRATEGY -->
+<div id="strategy" class="strategy-block">
+  <div class="pad-inner" style="margin-bottom:40px;">
+    <span class="section-num" style="color:rgba(162,192,221,0.5)">01</span>
+    <span class="section-label">Brand Strategy</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,68px);color:var(--cream);line-height:1.05;">The Architecture<br><em style="font-style:italic;color:var(--blue)">of Influence</em></h2>
+  </div>
+  <div class="strategy-grid">
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Positioning</span>
+      <h3>The Boutique Behind the Brand</h3>
+      <p>Maison Stratège operates where fashion instinct meets financial precision. We are retained by founders who have already won — and who expect their digital presence to confirm it.</p>
+    </div>
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Mission</span>
+      <h3>Craft Presence. Command Rooms.</h3>
+      <p>To build digital ecosystems so refined and strategically precise that they work as quietly and powerfully as the best-dressed person in the room — noticed by everyone, explained by no one.</p>
+    </div>
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Vision</span>
+      <h3>The Agency That Needs No Introduction</h3>
+      <p>To be the first agency name spoken when a $50M brand needs social strategy that matches the weight of their product — without theatrics, without trends, and without junior account managers.</p>
+    </div>
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Brand Promise</span>
+      <h3>"We Make the Right People Pay Attention."</h3>
+      <p>Not everyone. The right ones. We don't chase virality — we engineer credibility. Every deliverable is built for the boardroom and the buyer simultaneously.</p>
+    </div>
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Brand Archetype</span>
+      <h3>The Sage + The Ruler</h3>
+      <p>Deeply intelligent. Quietly dominant. The Sage knows what others don't and shares it selectively. The Ruler commands with restraint — power shown through what is withheld, not displayed.</p>
+    </div>
+    <div class="strategy-cell">
+      <span class="strategy-cell-label">Tone of Voice</span>
+      <h3>Measured. Precise. Assured.</h3>
+      <p>Never shouts. Never hedges. Speaks in complete sentences with editorial authority. Thinks in decades, not quarters. Uses silence as a design element. Edits mercilessly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAME SUGGESTIONS -->
+<div class="names-section pad">
+  <div class="pad-inner">
+    <span class="section-num">02</span>
+    <span class="section-label">Brand Name Candidates</span>
+    <h2 class="display-heading">Six Names.<br><em>One Standard.</em></h2>
+    <div class="names-grid">
+      <div class="name-card">
+        <div class="name">Maison Stratège</div>
+        <span class="name-sub">Primary Recommendation</span>
+        <p>"Maison" signals a fashion house lineage. "Stratège" is French for strategist, elevating function to art form. It reads like a luxury imprint that belongs on the same shelf as Celine and The Row.</p>
+      </div>
+      <div class="name-card">
+        <div class="name">Meridian & Co.</div>
+        <span class="name-sub">Investment Firm Aesthetic</span>
+        <p>The kind of name that appears on the glass door of a private equity floor. Quiet, serious money. The "&amp; Co." signals heritage without explaining it.</p>
+      </div>
+      <div class="name-card">
+        <div class="name">Atelier Voss</div>
+        <span class="name-sub">Fashion House Direction</span>
+        <p>An atelier is where masterwork is made by hand. Voss is crisp and Germanic — architectural, spare. One client at a time. Like couture strategy.</p>
+      </div>
+      <div class="name-card">
+        <div class="name">Edgecroft Studio</div>
+        <span class="name-sub">Modern Luxury Agency</span>
+        <p>Evokes old English property — moors, private roads, high hedges. "Studio" grounds it in creative work. It sounds inherited.</p>
+      </div>
+      <div class="name-card">
+        <div class="name">The Caldwell Group</div>
+        <span class="name-sub">Private Client Feel</span>
+        <p>Named-partner firms project accountability and legacy. Sounds like your family's attorney. The people you call when reputation is on the line.</p>
+      </div>
+      <div class="name-card">
+        <div class="name">Chambord Advisory</div>
+        <span class="name-sub">Luxury Hospitality Tone</span>
+        <p>Château de Chambord is a French renaissance palace. "Advisory" signals authority and counsel over execution. A brand that thinks at the level of legacy.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values-section pad">
+  <div class="pad-inner">
+    <span class="section-num">03</span>
+    <span class="section-label">Core Values</span>
+    <h2 class="display-heading">What We<br><em>Refuse to Compromise</em></h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <span class="value-num">I</span>
+        <div class="value-name">Restraint</div>
+        <p class="value-desc">The most expensive things in the world rarely announce themselves. We apply the same discipline to every client — removing until only what matters remains.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">II</span>
+        <div class="value-name">Precision</div>
+        <p class="value-desc">We do not guess. We model, test, verify, and then act. Our strategy documents could be filed in a boardroom. Our copy could run in Vogue.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">III</span>
+        <div class="value-name">Discretion</div>
+        <p class="value-desc">Client results stay with clients. We do not weaponize our wins publicly. Our reputation is built in the rooms where strategy is discussed — not on LinkedIn.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">IV</span>
+        <div class="value-name">Longevity</div>
+        <p class="value-desc">We are not building for the algorithm of this quarter. We are building for the brand that will exist in ten years. Every decision is made against that longer arc.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLOR SYSTEM -->
+<div id="color" class="color-section pad">
+  <div class="pad-inner">
+    <span class="section-num">04</span>
+    <span class="section-label">Color System</span>
+    <h2 class="display-heading">The Palette.<br><em>Hierarchy &amp; Use</em></h2>
+    <p style="max-width:520px;color:var(--slate);font-size:13px;line-height:1.9;">Cabernet at 40% — the signature, the weight, the authority. Cream breathes at 30%. Blue accents at 15%. Slate grounds at 10%. Ink closes shadows at 5%.</p>
+    <div class="color-stack">
+      <div class="color-swatch swatch-cab light-text" data-pct="40%">
+        <div class="swatch-info">
+          <span class="swatch-role">Dominant · Signature</span>
+          <span class="swatch-name">Cab Sav</span>
+          <span class="swatch-hex">#490B1A · 40%</span>
+        </div>
+        <span class="swatch-pct">40%</span>
+      </div>
+      <div class="color-swatch swatch-cream dark-text" data-pct="30%">
+        <div class="swatch-info">
+          <span class="swatch-role">Dominant · Breath</span>
+          <span class="swatch-name">Subtle Beige</span>
+          <span class="swatch-hex">#F3ECE0 · 30%</span>
+        </div>
+        <span class="swatch-pct" style="color:var(--ink)">30%</span>
+      </div>
+      <div class="color-swatch swatch-blue dark-text" data-pct="15%">
+        <div class="swatch-info">
+          <span class="swatch-role">Accent · Precision</span>
+          <span class="swatch-name">Sky Blue</span>
+          <span class="swatch-hex">#A2C0DD · 15%</span>
+        </div>
+        <span class="swatch-pct" style="color:var(--ink)">15%</span>
+      </div>
+      <div class="color-swatch swatch-slate light-text" data-pct="10%">
+        <div class="swatch-info">
+          <span class="swatch-role">Support · Text</span>
+          <span class="swatch-name">Slate</span>
+          <span class="swatch-hex">#525050 · 10%</span>
+        </div>
+        <span class="swatch-pct">10%</span>
+      </div>
+      <div class="color-swatch swatch-ink light-text" data-pct="5%">
+        <div class="swatch-info">
+          <span class="swatch-role">Deep · Shadow</span>
+          <span class="swatch-name">Near Black</span>
+          <span class="swatch-hex">#1A1614 · 5%</span>
+        </div>
+        <span class="swatch-pct">5%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div id="type" class="type-section">
+  <div class="pad-inner">
+    <span class="section-num" style="color:rgba(162,192,221,0.5)">05</span>
+    <span class="section-label">Typography System</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,68px);color:var(--cream);line-height:1.05;margin-bottom:8px;">Type as<br><em style="font-style:italic;color:var(--blue)">Editorial Voice</em></h2>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="label">Display / Hero</span>
+        <div class="typeface">Cormorant Garamond</div>
+        <div class="use">300–400 weight · Headlines, hero, masthead</div>
+      </div>
+      <div class="type-display-specimen">The Art of<br><em>Strategic</em><br>Silence</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="label">Editorial Serif</span>
+        <div class="typeface">Playfair Display</div>
+        <div class="use">Italic · Pull quotes, bylines, callouts</div>
+      </div>
+      <div class="type-serif-specimen">"We don't make noise. We make the right people stop scrolling."</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="label">Body / Interface</span>
+        <div class="typeface">Jost</div>
+        <div class="use">200–400 weight · Body, UI, navigation</div>
+      </div>
+      <div class="type-body-specimen">Our clients don't need more content. They need the precise content that changes the room. We build that — and nothing else.</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="label">Caption / Label</span>
+        <div class="typeface">Jost Light · All-caps</div>
+        <div class="use">Eyebrows, labels, nav</div>
+      </div>
+      <div class="type-caption-specimen">Brand Strategy · Editorial Direction · Private Client Retainers · Social Architecture · Campaign Intelligence</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO SYSTEM -->
+<div id="logo" class="logo-section pad">
+  <div class="pad-inner">
+    <span class="section-num">06</span>
+    <span class="section-label">Logo System</span>
+    <h2 class="display-heading">The Mark.<br><em>Four Expressions.</em></h2>
+  </div>
+  <div class="pad-inner">
+    <div class="logo-grid">
+      <div class="logo-cell">
+        <div class="logo-wordmark">
+          MAISON STRATÈGE
+          <span class="sub">Social Strategy · Est. 2026</span>
+        </div>
+      </div>
+      <div class="logo-cell dark">
+        <div class="logo-wordmark light">
+          MAISON STRATÈGE
+          <span class="sub">Social Strategy · Est. 2026</span>
+        </div>
+      </div>
+      <div class="logo-cell" style="background:var(--cream-dk)">
+        <div style="text-align:center;">
+          <div class="logo-monogram"><span>MS</span></div>
+          <div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.3em;text-transform:uppercase;color:var(--slate);margin-top:14px;opacity:0.6;">Monogram Mark</div>
+        </div>
+      </div>
+      <div class="logo-cell slate-bg">
+        <div style="text-align:center;">
+          <div class="logo-monogram light"><span style="color:var(--cream)">MS</span></div>
+          <div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.3em;text-transform:uppercase;color:var(--blue);margin-top:14px;opacity:0.7;">Watermark / Reversed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL MEDIA DESIGN SYSTEM -->
+<div id="social" class="social-section pad">
+  <div class="pad-inner">
+    <span class="section-num">07</span>
+    <span class="section-label">Social Media Design System</span>
+    <h2 class="display-heading">Content That<br><em>Commands the Feed</em></h2>
+    <p style="max-width:500px;color:var(--slate);font-size:13px;line-height:1.9;">Six template archetypes. Each one designed to halt the scroll — not through noise, but through unmistakable visual authority.</p>
+    <div class="social-grid">
+      <div class="social-card cab">
+        <span class="card-eyebrow cream-text" style="opacity:0.5;font-size:7px;letter-spacing:0.4em;">Case Study · 2026</span>
+        <div class="card-stat cream-text">347%</div>
+        <div class="card-stat-label cream-text" style="opacity:0.6;">Qualified DM leads · Q1</div>
+        <div class="card-rule" style="background:var(--blue);"></div>
+        <span class="card-body-text cream-text">Luxury wellness brand · 90-day retainer</span>
+        <div style="margin-top:16px;font-family:'Jost',sans-serif;font-size:7px;letter-spacing:0.35em;text-transform:uppercase;color:var(--blue);">Maison Stratège</div>
+      </div>
+
+      <div class="social-card cream">
+        <span class="card-eyebrow ink-text" style="opacity:0.4;font-size:7px;letter-spacing:0.4em;">Testimonial</span>
+        <div class="card-quote-mark cab-text">"</div>
+        <div class="card-quote cab-text">"They made our brand feel like it belonged in a different tax bracket."</div>
+        <span class="card-author slate-text">— Founder, Private Fashion Label · Paris</span>
+      </div>
+
+      <div class="social-card ink">
+        <span class="card-eyebrow blue-text" style="font-size:7px;letter-spacing:0.4em;">Insight · Strategy</span>
+        <div style="margin-top:auto;">
+          <div class="card-headline cream-text" style="font-size:20px;">Why Your<br><em style="color:var(--blue);font-style:italic;">Premium Brand</em><br>Looks Cheap Online</div>
+          <div style="font-family:'Jost',sans-serif;font-size:7px;letter-spacing:0.3em;text-transform:uppercase;color:var(--blue);opacity:0.7;margin-top:10px;">Watch · 2 min</div>
+        </div>
+      </div>
+
+      <div class="social-card blue">
+        <span class="card-eyebrow ink-text" style="opacity:0.5;font-size:7px;letter-spacing:0.4em;">Monthly Performance</span>
+        <div style="margin-top:auto;">
+          <div class="card-headline ink-text" style="font-size:20px;">April<br>Results</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--cab);font-weight:300;">↑89%</div>
+              <div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--slate);opacity:0.7;">Reach</div>
+            </div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--cab);font-weight:300;">2.4×</div>
+              <div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--slate);opacity:0.7;">Inquiries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-card" style="background:var(--cream-dk);">
+        <span class="card-eyebrow slate-text" style="opacity:0.4;font-size:7px;letter-spacing:0.4em;">Editorial</span>
+        <div style="margin-top:auto;">
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--cab);line-height:1.4;margin-bottom:12px;">"Luxury is not a price point. It is a posture."</div>
+          <div class="card-rule" style="background:var(--cab);"></div>
+          <span style="font-family:'Jost',sans-serif;font-size:7px;letter-spacing:0.25em;text-transform:uppercase;color:var(--slate);opacity:0.5;">Maison Stratège</span>
+        </div>
+      </div>
+
+      <div class="social-card slate">
+        <span class="card-eyebrow cream-text" style="opacity:0.4;font-size:7px;letter-spacing:0.4em;">Client Win</span>
+        <div style="margin-top:auto;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.25em;color:var(--blue);text-transform:uppercase;margin-bottom:12px;">Closed in 48 hours</div>
+          <div class="card-headline cream-text" style="font-size:20px;">$18K<br>Monthly<br><em style="color:var(--blue);font-style:italic;">Retainer</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEBSITE WIREFRAME -->
+<div id="website" class="website-section pad">
+  <div class="pad-inner">
+    <span class="section-num">08</span>
+    <span class="section-label">Website Design System</span>
+    <h2 class="display-heading">Homepage<br><em>Wireframe</em></h2>
+    <div class="wireframe">
+      <div class="wf-nav">
+        <span class="wf-nav-logo">Maison Stratège</span>
+        <span class="wf-nav-links"><span>Work</span><span>Services</span><span>Inquire</span></span>
+      </div>
+      <div class="wf-hero">
+        <div class="wf-eyebrow">Private Client Social Strategy</div>
+        <div class="wf-h1">We Make the<br>Right People<br><em>Pay Attention</em></div>
+        <div class="wf-sub">Premium retainers · Selective intake · Results that compound</div>
+        <button class="wf-cta">Request Introduction</button>
+      </div>
+      <div class="wf-services">
+        <div class="wf-service">
+          <span class="wf-service-label">01 · Retainer</span>
+          <h4>Social Architecture</h4>
+          <p>Full-funnel strategy and editorial content direction for brands that cannot afford to look ordinary online.</p>
+        </div>
+        <div class="wf-service">
+          <span class="wf-service-label">02 · Advisory</span>
+          <h4>Brand Positioning</h4>
+          <p>We identify the precise gap between where your brand is perceived and where it belongs — then close it.</p>
+        </div>
+        <div class="wf-service">
+          <span class="wf-service-label">03 · Campaign</span>
+          <h4>Launch Intelligence</h4>
+          <p>For founders entering a new market or releasing a collection that demands the coverage it deserves.</p>
+        </div>
+      </div>
+      <div class="wf-quote-block">
+        <div class="wf-quote">"They don't work with everyone. That's why we work with them."</div>
+        <div class="wf-quote-attr">— Creative Director, Luxury Accessories Brand · Milan</div>
+      </div>
+      <div class="wf-footer">
+        <span class="wf-footer-logo">Maison Stratège</span>
+        <span class="wf-footer-copy">© 2026 · By introduction only</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTOGRAPHY DIRECTION -->
+<div id="photo" class="photo-section">
+  <div class="pad-inner">
+    <span class="section-num" style="color:rgba(162,192,221,0.5)">09</span>
+    <span class="section-label">Photography Direction</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,68px);color:var(--cream);line-height:1.05;margin-bottom:8px;">The Visual<br><em style="font-style:italic;color:var(--blue)">Language</em></h2>
+    <div class="photo-keywords">
+      <span class="photo-kw">Film grain</span>
+      <span class="photo-kw">Low saturation</span>
+      <span class="photo-kw">Natural shadow</span>
+      <span class="photo-kw">Still life precision</span>
+      <span class="photo-kw">Editorial white space</span>
+      <span class="photo-kw">Warm tungsten</span>
+      <span class="photo-kw">Architectural framing</span>
+      <span class="photo-kw">Negative space</span>
+      <span class="photo-kw">Muted cream tones</span>
+      <span class="photo-kw">Linen, marble, leather</span>
+    </div>
+    <div class="photo-rules">
+      <div class="photo-rule-cell">
+        <h4>What We Shoot</h4>
+        <p>Flat lay strategy documents on aged linen. Hands on leather notebooks. Coffee in white ceramic beside a MacBook in a hotel suite. Empty boardrooms with natural light. Luxury lobbies — slightly out of focus.</p>
+      </div>
+      <div class="photo-rule-cell">
+        <h4>How We Edit</h4>
+        <p>Pulled highlights. Lifted shadows. Warm tone in the mids. Reduced saturation except in cabernet, which is preserved. Grain at 15–20%. Never HDR. Never over-sharpened. Always analog-feeling.</p>
+      </div>
+      <div class="photo-rule-cell">
+        <h4>What We Never Shoot</h4>
+        <p>Stock photography. Bright ring-lit selfies. Before/after comparison grids. Anything that could be a Canva template. Cluttered flat lays. Anything that looks affordable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE DIRECTIONS -->
+<div id="directions">
+
+  <!-- DIRECTION A -->
+  <div class="direction dir-a">
+    <span class="dir-letter" style="color:var(--cream);">A</span>
+    <div class="dir-grid">
+      <div>
+        <span style="font-family:'Jost',sans-serif;font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:14px;">Direction A</span>
+        <div class="dir-title" style="color:var(--cream);">The Private<br>Equity Agency</div>
+        <p class="dir-concept" style="color:rgba(243,236,224,0.65);">Walk into a Goldman Sachs meeting room. The carpet is thick. Nothing on the walls is decorative — everything serves a purpose. This direction applies that same logic to a social agency. Dense with information. Confident in structure. Typography that looks like a prospectus. Layouts borrowed from annual reports. If Blackstone ran a marketing firm, it would look like this.</p>
+        <div class="dir-pill-list">
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Cormorant 300</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Data-dense</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Hairline rules</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Zero decoration</span>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:11px;color:rgba(243,236,224,0.4);line-height:1.8;"><strong style="color:rgba(243,236,224,0.6);font-weight:400;">Feel:</strong> The client knows exactly what they're getting. You're the most expensive option and they don't ask for a discount.</p>
+      </div>
+      <div class="dir-mockup">
+        <div class="dir-mock-top" style="background:var(--cab);">
+          <div class="dir-mock-label" style="color:var(--blue);">Report Q1 · 2026</div>
+          <div class="dir-mock-h" style="color:var(--cream);">Performance<br><em style="font-style:italic;color:var(--blue)">Intelligence</em></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:auto;">
+            <div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream);font-weight:300;">2.1M</div><div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(162,192,221,0.6);">Reach</div></div>
+            <div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream);font-weight:300;">↑34%</div><div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(162,192,221,0.6);">Conversion</div></div>
+            <div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream);font-weight:300;">$4.2M</div><div style="font-family:'Jost',sans-serif;font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(162,192,221,0.6);">Pipeline</div></div>
+          </div>
+        </div>
+        <div class="dir-mock-bottom">
+          <div class="dir-mock-cell" style="background:rgba(243,236,224,0.04);">
+            <div class="dir-mock-label" style="color:var(--blue);">Insight</div>
+            <div class="dir-mock-body" style="color:rgba(243,236,224,0.6);">Organic reach exceeded paid by 3× in March. Reduce paid budget 20%, reallocate to long-form editorial.</div>
+          </div>
+          <div class="dir-mock-cell" style="background:rgba(243,236,224,0.07);">
+            <div class="dir-mock-label" style="color:var(--blue);">Next Quarter</div>
+            <div class="dir-mock-body" style="color:rgba(243,236,224,0.6);">Launch LinkedIn thought leadership series. Target 3 C-suite bylines per month.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION B -->
+  <div class="direction dir-b">
+    <span class="dir-letter" style="color:var(--ink);opacity:0.04;">B</span>
+    <div class="dir-grid">
+      <div>
+        <span style="font-family:'Jost',sans-serif;font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:14px;opacity:0.6;">Direction B</span>
+        <div class="dir-title" style="color:var(--cab);">The Fashion<br><em style="font-style:italic;color:var(--slate);">Editorial</em><br>Agency</div>
+        <p class="dir-concept" style="color:var(--slate);">Open the September issue. The masthead. The long white margins. The serif headline over a stark, art-directed photograph. This direction is pure Vogue — editorial authority applied to strategy. Case studies presented as features. Social posts that look like magazine spreads. A website that feels like navigating a luxury publication.</p>
+        <div class="dir-pill-list">
+          <span class="dir-pill" style="color:var(--cab);border-color:rgba(73,11,26,0.25);">Playfair Italic</span>
+          <span class="dir-pill" style="color:var(--cab);border-color:rgba(73,11,26,0.25);">Magazine columns</span>
+          <span class="dir-pill" style="color:var(--cab);border-color:rgba(73,11,26,0.25);">Wide margins</span>
+          <span class="dir-pill" style="color:var(--cab);border-color:rgba(73,11,26,0.25);">Film photography</span>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:11px;color:var(--slate);line-height:1.8;opacity:0.75;"><strong style="font-weight:400;">Feel:</strong> The client who receives your proposal feels like they're being profiled in a magazine. Every touchpoint reads as editorial.</p>
+      </div>
+      <div class="dir-mockup">
+        <div class="dir-mock-top" style="background:var(--white);border:1px solid rgba(73,11,26,0.08);">
+          <div style="font-family:'Jost',sans-serif;font-size:7px;letter-spacing:0.4em;text-transform:uppercase;color:var(--slate);opacity:0.4;border-bottom:1px solid rgba(73,11,26,0.08);padding-bottom:10px;margin-bottom:16px;">Maison Stratège · Vol. IV</div>
+          <div class="dir-mock-label" style="color:var(--slate);">Feature · Strategy</div>
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--cab);line-height:1.25;margin-bottom:12px;">"The Brands That Look Expensive — and the Four Things They Have in Common"</div>
+          <div style="font-family:'Jost',sans-serif;font-size:10px;color:var(--slate);line-height:1.8;opacity:0.7;">A brand that commands premium pricing is not more expensive to produce. It is more precise in how it presents itself.</div>
+        </div>
+        <div class="dir-mock-bottom">
+          <div class="dir-mock-cell" style="background:var(--cab);">
+            <div class="dir-mock-label" style="color:var(--blue);">Selected Work</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:20px;color:var(--cream);margin-bottom:6px;">La Maison<br><em style="font-style:italic;color:var(--blue)">Beaumont</em></div>
+            <div style="font-family:'Jost',sans-serif;font-size:9px;color:rgba(243,236,224,0.5);">Luxury Fragrance · Paris</div>
+          </div>
+          <div class="dir-mock-cell" style="background:var(--cream-dk);">
+            <div class="dir-mock-label" style="color:var(--slate);">Result</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--cab);">×3.8</div>
+            <div style="font-family:'Jost',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.15em;color:var(--slate);opacity:0.6;">Revenue in 6 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTION C -->
+  <div class="direction dir-c">
+    <span class="dir-letter" style="color:var(--cream);">C</span>
+    <div class="dir-grid">
+      <div>
+        <span style="font-family:'Jost',sans-serif;font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:14px;">Direction C</span>
+        <div class="dir-title" style="color:var(--cream);">The Modern<br>Luxury<br><em style="font-style:italic;color:var(--blue)">House</em></div>
+        <p class="dir-concept" style="color:rgba(243,236,224,0.65);">The Row meets a private members club. Architecturally spare. Deeply quiet. This direction is extreme restraint: negative space used as a flex, typography so confident it barely needs words, layouts that breathe like a penthouse with high ceilings. For clients who have "made it" and need an agency that already knows what that looks like.</p>
+        <div class="dir-pill-list">
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Cormorant 300</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Extreme white space</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Still life imagery</span>
+          <span class="dir-pill" style="color:var(--blue);border-color:rgba(162,192,221,0.3);">Single accent color</span>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:11px;color:rgba(243,236,224,0.4);line-height:1.8;"><strong style="color:rgba(243,236,224,0.6);font-weight:400;">Feel:</strong> The client signs the retainer before the discovery call is over. They recognize taste when they see it. That rarity is its own closing argument.</p>
+      </div>
+      <div class="dir-mockup">
+        <div style="background:var(--white);padding:40px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+          <div style="font-family:'Jost',sans-serif;font-size:7px;letter-spacing:0.45em;text-transform:uppercase;color:var(--slate);opacity:0.4;margin-bottom:32px;">By introduction only</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,6vw,48px);color:var(--cab);line-height:0.95;margin-bottom:28px;">Maison<br><em style="font-style:italic;">Stratège</em></div>
+          <div style="width:1px;height:36px;background:linear-gradient(to bottom, var(--cab), transparent);margin:0 auto 28px;"></div>
+          <div style="font-family:'Jost',sans-serif;font-weight:200;font-size:10px;color:var(--slate);letter-spacing:0.12em;max-width:240px;line-height:1.9;opacity:0.7;">Twelve clients at a time. Currently accepting two new retainers for Q3 2026.</div>
+        </div>
+        <div class="dir-mock-bottom">
+          <div class="dir-mock-cell" style="background:var(--cream);">
+            <div class="dir-mock-label" style="color:var(--slate);">Services</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cab);border-bottom:1px solid rgba(73,11,26,0.1);padding-bottom:8px;">Social Architecture</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cab);border-bottom:1px solid rgba(73,11,26,0.1);padding-bottom:8px;">Brand Advisory</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cab);">Launch Intelligence</div>
+            </div>
+          </div>
+          <div class="dir-mock-cell" style="background:var(--ink);">
+            <div class="dir-mock-label" style="color:var(--blue);">The standard</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--cream);line-height:1.4;">"Twelve clients. Twelve partners. The work speaks."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT EXPERIENCE -->
+<div id="client" class="client-section pad">
+  <div class="pad-inner">
+    <span class="section-num">10</span>
+    <span class="section-label">Client Experience Design</span>
+    <h2 class="display-heading">From First Touch<br><em>to Full Retainer</em></h2>
+    <div class="client-grid">
+      <div class="client-card" data-num="01">
+        <span class="section-label">Proposal</span>
+        <h4>The Introduction Document</h4>
+        <p>Delivered as a heavyweight printed deck in a linen-finish folder or a locked PDF on cream pages. Never Google Slides. Contains: situation analysis, three-scenario strategy, investment tiers, and a single question that requires the client to think.</p>
+        <ul>
+          <li>Cream linen paper, debossed logo</li>
+          <li>Cabernet headline treatment throughout</li>
+          <li>No more than 14 pages</li>
+          <li>Delivered in a branded box with notecards</li>
+        </ul>
+      </div>
+      <div class="client-card" data-num="02">
+        <span class="section-label">Welcome Packet</span>
+        <h4>The Onboarding Experience</h4>
+        <p>When the retainer is signed, the client receives a curated kit. The physical proof that they made the right decision. This sets the tone for the entire relationship.</p>
+        <ul>
+          <li>Handwritten note from lead strategist</li>
+          <li>Printed brand audit in booklet format</li>
+          <li>Encrypted private client portal credentials</li>
+          <li>90-day roadmap on oversized card stock</li>
+        </ul>
+      </div>
+      <div class="client-card" data-num="03">
+        <span class="section-label">Client Dashboard</span>
+        <h4>Private Performance Portal</h4>
+        <p>Each client accesses a private, branded portal with live metrics, monthly strategy memos, content calendars, and one-click access to their dedicated strategist.</p>
+        <ul>
+          <li>Custom-designed in brand colors</li>
+          <li>Weekly snapshot every Monday, 8am</li>
+          <li>Encrypted, single-client login</li>
+          <li>All data exportable as branded PDFs</li>
+        </ul>
+      </div>
+      <div class="client-card" data-num="04">
+        <span class="section-label">Reporting</span>
+        <h4>Monthly Intelligence Brief</h4>
+        <p>Not a data dump. A curated intelligence report — what moved, why it moved, what it means, what happens next. Written like a memo from a trusted advisor.</p>
+        <ul>
+          <li>Maximum 6 pages — always</li>
+          <li>Written in editorial prose, not bullet lists</li>
+          <li>Three actionable decisions per report</li>
+          <li>Delivered with a 15-minute voice memo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL RECOMMENDATION -->
+<div class="final-section">
+  <div class="pad-inner">
+    <span style="font-family:'Jost',sans-serif;font-size:9px;letter-spacing:0.45em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:18px;">Final Recommendation</span>
+    <h2 class="display-heading" style="color:var(--cream);">Direction C<br><em style="color:var(--blue);">is the Move.</em></h2>
+    <div class="final-rule"></div>
+    <p class="final-body">Direction C — The Modern Luxury House — wins. It is the hardest to execute and that difficulty is the point. When a $25K/month client sees a brand that looks like it charges $25K/month, the sale is already made. Directions A and B are excellent for different verticals: A closes the analytically-minded CEO; B closes the fashion founder who buys with their eye. But Direction C closes everyone, because it projects the one thing neither data nor editorializing can manufacture: taste. The kind that doesn't need to explain itself.</p>
+    <p class="final-body" style="font-size:13px;opacity:0.6;">Name: <strong style="font-weight:400;color:var(--cream);">Maison Stratège.</strong> Typeface: <strong style="font-weight:400;color:var(--cream);">Cormorant Garamond 300.</strong> Dominant color: <strong style="font-weight:400;color:var(--cream);">Cabernet #490B1A.</strong> Website feel: <strong style="font-weight:400;color:var(--cream);">The Row meets McKinsey.</strong></p>
+    <div class="brand-promise-large">"We make the right people pay attention."</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">Maison Stratège</div>
+    <div class="tagline" style="margin-top:6px;">By introduction only</div>
+  </div>
+  <div class="copy">Brand Identity System · Built for Skylar Pulver · 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.strategy-cell, .name-card, .value-item, .social-card, .client-card, .logo-cell, .photo-rule-cell').forEach(el => {
+    el.classList.add('fade-up');
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
